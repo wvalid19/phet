@@ -8,3 +8,4 @@ build:
     post_build:
       - mkdir -p $READTHEDOCS_OUTPUT/html
       - cp loader.html $READTHEDOCS_OUTPUT/html/index.html
+      - cp pl.html $READTHEDOCS_OUTPUT/html/3d.txt
