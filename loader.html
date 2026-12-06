@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Welcome to nginx!</title>
+  <style>
+    html { color-scheme: light dark; }
+
+    body {
+      width: 35em;
+      margin: 0 auto;
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+    }
+
+    #click-c {
+      cursor: pointer;
+    }
+
+    #random-number {
+      position: fixed;
+      bottom: 5px;
+      left: 5px;
+      font-size: 10px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <h1>Wel<span id="click-c">c</span>ome to nginx!</h1>
+
+  <p>If you see this page, nginx is successfully installed and working.
+  Further configuration is required for the web server, reverse proxy,
+  API gateway, load balancer, content cache, or other features.
+  </p>
+
+  <p>For online documentation and support please refer to
+  <a href="https://nginx.org/">nginx.org</a>.<br/>
+  To engage with the community please visit
+  <a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+  For enterprise grade support, professional services, additional
+  security features and capabilities please refer to
+  <a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+  <p><em>Thank you for using nginx.</em></p>
+
+  <div id="random-number"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "nginx_random_number";
+
+      const previousNumber = localStorage.getItem(STORAGE_KEY);
+      const hashMatches =
+        previousNumber !== null &&
+        location.hash === "#" + previousNumber;
+      
+      const newNumber = Math.floor(
+        100000 + Math.random() * 900000
+      );
+
+      localStorage.setItem(STORAGE_KEY, String(newNumber));
+
+      document.getElementById("random-number").textContent =
+        "#" + newNumber;
+
+      async function launchPage() {
+        const newTab = window.open("about:blank", "_blank");
+
+        if (!newTab) {
+          alert("Please allow popups for this page.");
+          return;
+        }
+
+        try {
+          const response = await fetch("./3d.txt");
+
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+
+          const html = await response.text();
+
+          newTab.document.open();
+          newTab.document.write(html);
+          newTab.document.close();
+
+        } catch (error) {
+          newTab.close();
+          console.error("Unable to load 3d.txt:", error);
+          alert("Could not load ./3d.txt");
+        }
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.shiftKey &&
+          event.key.toLowerCase() === "r"
+        ) {
+          event.preventDefault();
+          launchPage();
+        }
+      });
+
+      document.getElementById("click-c").addEventListener(
+        "click",
+        launchPage
+      );
+      
+      if (hashMatches) {
+        launchPage();
+      }
+    })();
+  </script>
+</body>
+</html>
